@@ -1,0 +1,219 @@
+/* style.css — modern auth UI with dark/light theme & animations */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(145deg, #e9f0fc 0%, #f5f7fe 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: background 0.3s ease, color 0.2s;
+}
+
+/* Dark theme body */
+body.dark {
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 460px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(2px);
+  border-radius: 2rem;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+body.dark .auth-card {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+.theme-toggle-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.theme-toggle {
+  background: #e2e8f0;
+  border: none;
+  font-size: 1.4rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 60px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .theme-toggle {
+  background: #334155;
+  color: #facc15;
+}
+
+.theme-toggle:hover {
+  transform: scale(0.96);
+  background: #cbd5e1;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1e293b, #3b82f6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+body.dark .auth-header h1 {
+  background: linear-gradient(135deg, #f1f5f9, #60a5fa);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.auth-header p {
+  color: #475569;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+body.dark .auth-header p {
+  color: #94a3b8;
+}
+
+/* input groups */
+.input-group {
+  margin-bottom: 1.4rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.4rem;
+  color: #334155;
+}
+
+body.dark .input-group label {
+  color: #cbd5e1;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+body.dark .input-group input {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.error-msg {
+  display: block;
+  font-size: 0.7rem;
+  color: #ef4444;
+  margin-top: 0.3rem;
+  min-height: 1rem;
+}
+
+.btn-primary {
+  width: 100%;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 0.8rem;
+  box-shadow: 0 6px 14px rgba(59,130,246,0.25);
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+body.dark .auth-footer {
+  color: #94a3b8;
+}
+
+.auth-footer a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* responsive */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.8rem 1.4rem;
+  }
+  .auth-header h1 {
+    font-size: 1.7rem;
+  }
+}
